@@ -19,9 +19,16 @@ services:
       - N8N_HOST=0.0.0.0
       - N8N_PORT=5678
       - N8N_PROTOCOL=http
+      - N8N_SECURE_COOKIE=false
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+      # Standup bot secrets (loaded from .env file)
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+      - REDMINE_API_KEY=${REDMINE_API_KEY}
+      - SLACK_WEBHOOK_URL=${SLACK_WEBHOOK_URL}
+      - SLACK_ALERTS_WEBHOOK_URL=${SLACK_ALERTS_WEBHOOK_URL}
       # Optional: Set your timezone
-      # - GENERIC_TIMEZONE=Europe/Paris
-      # - TZ=Europe/Paris
+      # - GENERIC_TIMEZONE=Asia/Ho_Chi_Minh
+      # - TZ=Asia/Ho_Chi_Minh
     restart: unless-stopped
     depends_on:
       claude-code:
@@ -41,10 +48,10 @@ services:
       - ./workspace:/workspace
 
       # Claude Code configuration and session persistence
-      - ./claude-config:/root/.claude
+      - ./claude-config:/home/claude/.claude
 
       # MCP servers configuration directory
-      - ./mcp-servers:/root/.mcp
+      - ./mcp-servers:/home/claude/.mcp
 
       # Optional: Mount your local .mcp.json to avoid versioning credentials
       # - ~/.mcp.json:/root/.mcp.json:ro
